@@ -3,7 +3,7 @@ This page explains how to deploy PersistenceSniper on a host.
 
 ## Importing the module through the PowerShell gallery
 Whenever a new version of PersistenceSniper is pushed on the main branch, a Github action automatically uploads it to the [PowerShell Gallery](https://www.powershellgallery.com/packages/PersistenceSniper/). This means the module can be installed directly using PowerShell's `Install-Module` cmdlet, if the host has an active internet connection, and then imported in the current PowerShell session using the `Import-Module` cmdlet:
-```
+```Powershell
 Install-Module PersistenceSniper
 Import-Module PersistenceSniper
 ```
