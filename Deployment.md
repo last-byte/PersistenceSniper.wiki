@@ -16,4 +16,4 @@ Import-Module .\PersistenceSniper-main\PersistenceSniper\PersistenceSniper.psd1
 ```
 
 ## Next step
-That's pretty much it, once you have imported the module, either using the Github version or through the PowerShell gallery, you can start using it. Head to the [Usage]() section of this document for more information on that.
+That's pretty much it, once you have imported the module, either using the Github version or through the PowerShell gallery, you can start using it. Head to the [Usage](https://github.com/last-byte/PersistenceSniper/wiki/Usage) section of this document for more information on that.
