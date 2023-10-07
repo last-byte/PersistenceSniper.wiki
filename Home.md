@@ -1,10 +1,10 @@
 ## Introduction to the Wiki
 Welcome to the PersistenceSniper Wiki, where you will learn how to deploy and use the PersistenceSniper PowerShell module. This document is comprised of 5 sections:
 1. Home: this page;
-2. [Deployment](https://github.com/last-byte/PersistenceSniper/wiki/Deployment): how to install and check PersistenceSniper is correctly working;
-3. [Usage](https://github.com/last-byte/PersistenceSniper/wiki/Usage): how to use PersistenceSniper in your environment;
-4. [Detections](https://github.com/last-byte/PersistenceSniper/wiki/Detections): list of all the techniques implemented, along with links to relevant resources;
-5. [Ideas](https://github.com/last-byte/PersistenceSniper/wiki/Ideas): creative ideas to squeeze all the juice out of PersistenceSniper;
+2. [Deployment](https://github.com/last-byte/PersistenceSniper/wiki/1---Deployment): how to install and check PersistenceSniper is correctly working;
+3. [Usage](https://github.com/last-byte/PersistenceSniper/wiki/2---Usage): how to use PersistenceSniper in your environment;
+4. [Detections](https://github.com/last-byte/PersistenceSniper/wiki/3---Detections): list of all the techniques implemented, along with links to relevant resources;
+5. [Ideas](https://github.com/last-byte/PersistenceSniper/wiki/4---Ideas): creative ideas to squeeze all the juice out of PersistenceSniper;
 
 ## Introduction to the tool
 PersistenceSniper is a PowerShell module that can be used by Blue Teams, Incident Responders and System Administrators to hunt persistences implanted in Windows machines. It is roughly 3000 lines of pure, digitally signed PowerShell code. 
