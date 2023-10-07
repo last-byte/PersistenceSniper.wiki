@@ -1,4 +1,3 @@
-# Home
 ## Introduction to the Wiki
 Welcome to the PersistenceSniper Wiki, where you will learn how to deploy and use the PersistenceSniper PowerShell module. This document is comprised of 5 sections:
 1. Home: this page;
