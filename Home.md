@@ -1,6 +1,6 @@
 ## Introduction to the Wiki
 Welcome to the PersistenceSniper Wiki, where you will learn how to deploy and use the PersistenceSniper PowerShell module. This document is comprised of 5 sections:
-1. Home: this page;
+1. [Home](https://github.com/last-byte/PersistenceSniper/wiki): this page;
 2. [Deployment](https://github.com/last-byte/PersistenceSniper/wiki/1---Deployment): how to install and check PersistenceSniper is correctly working;
 3. [Usage](https://github.com/last-byte/PersistenceSniper/wiki/2---Usage): how to use PersistenceSniper in your environment;
 4. [Detections](https://github.com/last-byte/PersistenceSniper/wiki/3---Detections): list of all the techniques implemented, along with links to relevant resources;
