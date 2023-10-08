@@ -1,6 +1,6 @@
 ## Introduction to Find-AllPersistence
 Once the module has been imported, there is only one function you need to learn to use: `Find-AllPersistence`. First things first, this function supports PowerShell's `Get-Help` cmdlet. Using it will show a number of examples, most of which are detailed in this Wiki.
-```  
+```powershell 
 Get-Help -Name Find-AllPersistence -Full
 ```
 ### Find-AllPersistence parameters
@@ -15,7 +15,7 @@ The behavior of `Find-AllPersistence` can be modified using the following parame
 
 ### Find-AllPersistence output
 The `Find-AllPersistence` cmdlet calls a number of PowerShell routines which are not exported from the module and outputs an array of PSCustomObject structured as follows:
-```
+```powershell
 $PersistenceObject = [PSCustomObject]@{
       'ComputerName' = $ComputerName
       'Technique' = $Technique
@@ -49,8 +49,8 @@ Here is an explanation of the properties that constitute this instance of PSCust
 Using PersistenceSniper on localhost is as simple as importing the module and running `Find-AllPersistence` without any parameter. This will cause PersistenceSniper to run on localhost, exclude high false positive checks and output the result to the console.
 
 If you only want to check for a single persistence technique, you can rely on `Find-AllPersistence`'s `PersistenceMethod` parameter. Say, for example, you only want to check for persistences implanted through the Run and RunOnce registry keys:
-```
-PS C:\> Find-AllPersistence -PersistenceMethod RunAndRunOnce
+```powershell
+Find-AllPersistence -PersistenceMethod RunAndRunOnce
 ```
 The `PersistenceMethod` parameter uses Powershell's `ValidateSet` directive, so you can tab through it instead of writing down the persistence method of choice.
 
@@ -58,8 +58,8 @@ The `PersistenceMethod` parameter uses Powershell's `ValidateSet` directive, so 
 
 Since PersistenceSniper's output is an array of PSCustomObjects, it is easy to format and filter the output using all the facilities PowerShell provides. Let's say you only want to see the persistences that will allow the attacker to regain high privilege access (i.e. System):
 
-```
-PS C:\> Find-AllPersistence | Where-Object "Access Gained" -EQ "System"
+```powershell
+Find-AllPersistence | Where-Object "Access Gained" -EQ "System"
 ```
 
 ![](https://blog.notso.pro/img/findallpersistenceexample01.png)
@@ -78,7 +78,7 @@ In order to run PersistenceSniper remotely, three requirements must be satisfied
 3. The remote machine must be a [Trusted Host](https://awakecoding.com/posts/powershell-remoting-trusted-hosts-what-does-it-mean/) (default if using the FQDN of a machine in the same domain);
 
 Once these requirements are satisfied, running PersistenceSniper remotely through PowerShell Remoting is as easy as specifying the FQDN of the remote host(s) on which to run `Find-AllPersistence`:
-```
+```powershell
 Find-AllPersistence -ComputerName server1.macrohard.lol
 ```
 All the PS Remoting session setting up and code execution is handled by PersistenceSniper and PowerShell under the hood without the user having to worry about it 😊. Of course, anything you can do locally with PersistenceSniper can be done remotely through PS Remoting, no caveats apply.
@@ -94,12 +94,12 @@ This poses a challenge, which in many environments can be tackled by creating a 
 `Find-AllPersistence` comes with parameters allowing direct output of the findings to a CSV file, while also being able to take a CSV file as input and diffing the results. The idea is to run `Find-AllPersistence` with the `-IncludeHighFalsePositivesChecks` enabled on a machine that has just been deployed and is highly likely to be clean, output the result to a `false_positives.csv` file and use said file later with the `-DiffCSV` parameter in order to filter out the results already contained in the `false_positives.csv`. To recap:
 
 *Clean Machine*
-```
+```powershell
 Find-AllPersistence -IncludeHighFalsePositivesChecks -OutputCSV .\false_positives.csv
 ```
 
 *Potentially Compromised Machine*
-```
+```powershell
 Find-AllPersistence -ComputerName server1.macrohard.lol -IncludeHighFalsePositivesChecks -DiffCSV .\false_positives.csv
 ```
 ***MAKE SURE TO INCLUDE THE -IncludeHighFalsePositivesChecks WHEN CREATING YOUR FALSE POSITIVES FILE SO THAT YOU CAN FILTER OUT EVEN HIGH FALSE POSITIVE TECHNIQUES***
@@ -111,13 +111,13 @@ With the basics in mind, we can now go through a couple of more complex usage ex
 
 ### Example 1
 In this example we will run PersistenceSniper locally, looking for the RunAndRunOnce persistence techniques, filtering out the false positives stored in `false_positives.csv`, and outputting the results to `results.csv`:
-```
+```powershell
 Find-AllPersistence -PersistenceMethod RunAndRunOnce -DiffCSV .\false_positives.csv -OutputCSV .\results.csv
 ```
 
 ### Example 2
 In this other example we will run PersistenceSniper remotely on two hosts, looking for all the possible persistence techniques (high false positives checks included), filtering out the false positives stored in `false_positives.csv`, and finally outputting the results to `results.csv`:
-```
+```powershell
 Find-AllPersistence -ComputerName @('server1.macrohard.lol','workstation2.macrohard.lol') -DiffCSV .\false_positives.csv -OutputCSV .\results.csv -IncludeHighFalsePositivesChecks
 ```
 
@@ -132,7 +132,7 @@ workstation2.macrohard.lol
 ```
 
 We will use PowerShell's `Get-Content` cmdlet to output the content of `computer.txt` directly as a string array into `Find-AllPersistence`'s `-ComputerName` parameter.
-```
+```powershell
 Find-AllPersistence -ComputerName (Get-Content .\computers.txt) -DiffCSV .\false_positives.csv -OutputCSV .\results.csv -IncludeHighFalsePositivesChecks
 ```
 
