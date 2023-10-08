@@ -104,7 +104,8 @@ Find-AllPersistence -ComputerName server1.macrohard.lol -IncludeHighFalsePositiv
 ```
 ***MAKE SURE TO INCLUDE THE -IncludeHighFalsePositivesChecks WHEN CREATING YOUR FALSE POSITIVES FILE SO THAT YOU CAN FILTER OUT EVEN HIGH FALSE POSITIVE TECHNIQUES***
 
-
 ![](https://blog.notso.pro/img/findallpersistenceexample02.png)
+
+Now that you know how to use PersistenceSniper, you can check which persistence techniques it is able to find by heading to the [Detections](https://github.com/last-byte/PersistenceSniper/wiki/3-%E2%80%90-Detections) section of this document.
 
 
