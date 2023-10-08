@@ -17,7 +17,7 @@ Import-Module .\PersistenceSniper-main\PersistenceSniper\PersistenceSniper.psd1
 
 ## Checking the digital signature
 Since PersistenceSniper is digitally signed with a valid code signing certificate, it should be a best practice to check its digital signature before importing it. To do this you can use PowerShell's `Get-AuthenticodeSignature` cmdlet:
-```
+```powershell
 Get-AuthenticodeSignature .\PersistenceSniper-main\PersistenceSniper\PersistenceSniper.psd1
 ```
 
