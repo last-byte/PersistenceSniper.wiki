@@ -5,8 +5,8 @@ Get-Help -Name Find-AllPersistence -Full
 ```
 ### Find-AllPersistence parameters
 The behavior of `Find-AllPersistence` can be modified using the following parameters:
-- `-ComputerName`: string or array of strings containing the Fully Qualified Domain Name (FQDN) of PowerShell Remoting-enabled hosts on which to run PersistenceSniper, not mandatory and defaults to localhost. Check the [Running PersistenceSniper on Remote Hosts]() paragraph of this section;
-- `-DiffCSV`: the path to a CSV file containing a table of persistence techniques to exclude from the current run of PersistenceSniper. Check the [Filtering Out False Positives] paragraph of this section. Not mandatory;
+- `-ComputerName`: string or array of strings containing the Fully Qualified Domain Name (FQDN) of PowerShell Remoting-enabled hosts on which to run PersistenceSniper, not mandatory and defaults to localhost. Check the [Running PersistenceSniper on Remote Hosts](https://github.com/last-byte/PersistenceSniper/wiki/2-%E2%80%90-Usage#running-persistencesniper-on-remote-hosts) paragraph of this section;
+- `-DiffCSV`: the path to a CSV file containing a table of persistence techniques to exclude from the current run of PersistenceSniper. Check the [Filtering Out False Positives](https://github.com/last-byte/PersistenceSniper/wiki/2-%E2%80%90-Usage#filtering-out-false-positives) paragraph of this section. Not mandatory;
 - `-IncludeHighFalsePositivesChecks`: this switch enables a number of checks which usually yield a high number of false positives (e.g. Service detection) and are disabled by default. Not mandatory;
 - `-PersistenceMethod`: string used to specify a single persistence technique to check for. Not mandatory and defaults to "All";
 - `-OutputCSV`: the path to a file that will be overwritten with `Find-AllPersistence` output in CSV format. Not mandatory;
@@ -83,7 +83,7 @@ Find-AllPersistence -ComputerName server1.macrohard.lol
 ```
 All the PS Remoting session setting up and code execution is handled by PersistenceSniper and PowerShell under the hood without the user having to worry about it 😊. Of course, anything you can do locally with PersistenceSniper can be done remotely through PS Remoting, no caveats apply.
 
-## Dealing with false positives
+## Filtering Out False Positives
 One of the great problems of hunting for persistence techniques is having to deal with a lot of false positives. This happens because, while some techniques are almost never legimately used, many indeed are by legit software which needs to autorun when the system boots or at user login.
 
 This poses a challenge, which in many environments can be tackled by creating a CSV file containing known false positives. If your organization deploys systems using something like a golden image, you can run PersistenceSniper on a system you just created, get a CSV of the results and use it to filter out results on other machines. This approach comes with the following benefits:
