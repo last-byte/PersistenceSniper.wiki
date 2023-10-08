@@ -15,5 +15,11 @@ Expand-Archive -Path .\PersistenceSniper-main.zip -Destination .\
 Import-Module .\PersistenceSniper-main\PersistenceSniper\PersistenceSniper.psd1
 ```
 
+## Checking the digital signature
+Since PersistenceSniper is digitally signed with a valid code signing certificate, it should be a best practice to check its digital signature before importing it. To do this you can use PowerShell's `Get-AuthenticodeSignature` cmdlet:
+```
+Get-AuthenticodeSignature .\PersistenceSniper-main\PersistenceSniper\PersistenceSniper.psd1
+```
+
 ## Next step
 That's pretty much it, once you have imported the module, either using the Github version or through the PowerShell gallery, you can start using it. Head to the [Usage](https://github.com/last-byte/PersistenceSniper/wiki/2-%E2%80%90-Usage) section of this document for more information on that.
