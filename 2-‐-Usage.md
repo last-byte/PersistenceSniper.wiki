@@ -110,15 +110,30 @@ Find-AllPersistence -ComputerName server1.macrohard.lol -IncludeHighFalsePositiv
 With the basics in mind, we can now go through a couple of more complex usage examples.
 
 ### Example 1
-In this example we will run PersistenceSniper locally, looking for the RunAndRunOnce persistence techniques, filtering out the false positives stored in `false_positives.csv`, and outputting the results to `results.csv`
+In this example we will run PersistenceSniper locally, looking for the RunAndRunOnce persistence techniques, filtering out the false positives stored in `false_positives.csv`, and outputting the results to `results.csv`:
 ```
 Find-AllPersistence -PersistenceMethod RunAndRunOnce -DiffCSV .\false_positives.csv -OutputCSV .\results.csv
 ```
 
 ### Example 2
-In this other example we will run PersistenceSniper remotely on two hosts, looking for all the possible persistence techniques (high false positives checks included), filtering out the false positives stored in `false_positives.csv`, and finally outputting the results to `results.csv`
+In this other example we will run PersistenceSniper remotely on two hosts, looking for all the possible persistence techniques (high false positives checks included), filtering out the false positives stored in `false_positives.csv`, and finally outputting the results to `results.csv`:
 ```
 Find-AllPersistence -ComputerName @('server1.macrohard.lol','workstation2.macrohard.lol') -DiffCSV .\false_positives.csv -OutputCSV .\results.csv -IncludeHighFalsePositivesChecks
+```
+
+### Example 3
+This example is the same as example 2, but the hosts on which to run PersistenceSniper are saved in a file called `computers.txt`, with every line of the file containing a single FQDN:
+
+*computers.txt*
+```
+server1.macrohard.lol
+dc1.macrohard.lol
+workstation2.macrohard.lol
+```
+
+We will use PowerShell's `Get-Content` cmdlet to output the content of `computer.txt` directly as a string array into `Find-AllPersistence`'s `-ComputerName` parameter.
+```
+Find-AllPersistence -ComputerName (Get-Content .\computers.txt) -DiffCSV .\false_positives.csv -OutputCSV .\results.csv -IncludeHighFalsePositivesChecks
 ```
 
 Now that you know how to use PersistenceSniper, you can check which persistence techniques it is able to find by heading to the [Detections](https://github.com/last-byte/PersistenceSniper/wiki/3-%E2%80%90-Detections) section of this document.
