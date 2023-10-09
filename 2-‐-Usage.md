@@ -69,7 +69,7 @@ Find-AllPersistence | Where-Object "Access Gained" -EQ "System"
 
 Of course, being PersistenceSniper a Powershell-based tool, some cool tricks can be performed, like passing its output to `Out-GridView` in order to have a GUI-based table to interact with.
 
-![](https://blog.notso.pro/img/findallpersistenceexample03.png)
+![](https://blog.notso.pro/img/psniperoutgrid.png)
 
 ## Running PersistenceSniper on Remote Hosts
 What makes PersistenceSniper really shine in my ~~definitely unbiased~~ opinion is the capability of running it remotely on other hosts without uploading it to said hosts and without leaving credentials cached anywhere. This is possible thanks to PersistenceSniper's support of a feature called [PowerShell Remoting](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/08-powershell-remoting?view=powershell-7.3). In a nutshell, PowerShell Remoting is a Windows functionality, Opt-In on Workstation versions of the OS and Opt-Out on Server versions, which allows for remote management of machines using the WSMan protocol on port 5985 (not encrypted) and port 5986 (TLS encrypted). This is very useful, especially in an Active Directory environment, because it allows for safe, remote management of workstations and servers, without using cleartext credentials on remote hosts and/or leaving NT hashes cached in the remote hosts' LSASS, because PS Remoting uses Kerberos TGS tickets for authentication.
