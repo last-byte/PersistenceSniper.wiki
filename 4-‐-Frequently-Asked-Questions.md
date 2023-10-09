@@ -14,3 +14,6 @@ Yes! Being digitally signed you can run PersistenceSniper in those environments 
 
 5. **I noticed that persistence X is not detected, how can I make sure it is?**  
 Just open an issue here on the repo or, even better, write down the detection yourself and create a Pull Request!
+
+6. **Does PersistenceSniper work on OS X/Y/Z?**  
+No, PersistenceSniper only works on Windows.
