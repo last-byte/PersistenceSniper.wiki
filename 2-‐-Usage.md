@@ -46,7 +46,10 @@ Here is an explanation of the properties that constitute this instance of PSCust
 - VTEntries: a value different from "N/A" will indicate that the identified file is known to VirusTotal and has zero or more detections. This property will be populated if the parameter `-VTApiKey` is present.
 
 ## Using PersistenceSniper on localhost
-Using PersistenceSniper on localhost is as simple as importing the module and running `Find-AllPersistence` without any parameter. This will cause PersistenceSniper to run on localhost, exclude high false positive checks and output the result to the console.
+Using PersistenceSniper on localhost is as simple as importing the module and running `Find-AllPersistence` without any parameter. This will cause PersistenceSniper to run on localhost, exclude high false positive checks and output the result to the console. Using PowerShell's `-Verbose` parameter will print out all the checks PersistenceSniper performs under the hood.
+```powershell
+Find-AllPersistence -Verbose
+```
 
 If you only want to check for a single persistence technique, you can rely on `Find-AllPersistence`'s `PersistenceMethod` parameter. Say, for example, you only want to check for persistences implanted through the Run and RunOnce registry keys:
 ```powershell
