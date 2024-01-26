@@ -15,6 +15,6 @@ I started working on the project in July 2022, when I realised I had no tool in 
 * Digitally signed with a valid code signing certificate;
 * Natively supports PowerShell remoting so that it can be run on multiple remote machines without having to upload the module on each of them and without leaving privileged credentials on said machines;
 * Supports whitelists with which you can filter out known false positives and highlight only the bad stuff;
-* Compatible with the [Velociraptor DFIR framework](https://docs.velociraptor.app/exchange/artifacts/pages/windows.persistencesniper/);
+* Compatible with the [Velociraptor DFIR framework](https://docs.velociraptor.app/exchange/artifacts/pages/windows.forensics.persistencesniper/);
 
 
